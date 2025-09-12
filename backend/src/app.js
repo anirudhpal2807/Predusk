@@ -214,9 +214,10 @@ const connectWithRetry = () => {
     // Set connection state
     mongoose.connection.readyState = 1; // Connected
     
-    // Start server after successful database connection
-    if (process.env.NODE_ENV !== 'production') {
+    // Start server after successful database connection (Render/Vercel compatible)
+    if (!global.__server_started) {
       app.listen(PORT, () => {
+        global.__server_started = true;
         console.log(`🚀 Server running on port ${PORT}`);
         console.log(`📱 Environment: ${process.env.NODE_ENV}`);
         console.log(`🔗 Health check: http://localhost:${PORT}/health`);
