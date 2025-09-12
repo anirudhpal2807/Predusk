@@ -6,7 +6,8 @@ const api = axios.create({
   baseURL: API_CONFIG.BASE_URL,
   timeout: API_CONFIG.REQUEST_CONFIG.TIMEOUT,
   headers: API_CONFIG.REQUEST_CONFIG.HEADERS,
-  withCredentials: true
+  // We use Authorization header, not cookies; avoid cross-site credentials to reduce CORS friction
+  withCredentials: false
 });
 
 // Request interceptor to add auth token

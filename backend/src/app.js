@@ -267,6 +267,16 @@ const connectWithRetry = () => {
 };
 
 // Start connection
+// Start HTTP server immediately so CORS preflight works even if DB is still connecting
+if (!global.__server_started) {
+  app.listen(PORT, () => {
+    global.__server_started = true;
+    console.log(`🚀 Server (early) running on port ${PORT}`);
+    console.log(`📱 Environment: ${process.env.NODE_ENV}`);
+    console.log(`🔗 Health check: http://localhost:${PORT}/health`);
+  });
+}
+
 connectWithRetry();
 
 // Graceful shutdown
