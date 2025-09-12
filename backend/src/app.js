@@ -94,6 +94,7 @@ const getAllowedOrigins = () => {
 };
 
 const allowedOrigins = getAllowedOrigins();
+const allowAllOrigins = (process.env.CORS_ALLOW_ALL || '').toLowerCase() === 'true';
 
 const corsOptions = {
   origin: (origin, callback) => {
@@ -102,6 +103,9 @@ const corsOptions = {
 
     // In development allow all
     if (process.env.NODE_ENV !== 'production') return callback(null, true);
+
+    // Explicit override to allow all origins in production (use only for debugging)
+    if (allowAllOrigins) return callback(null, true);
 
     // In production only allow configured origins
     if (allowedOrigins.includes(origin)) {
