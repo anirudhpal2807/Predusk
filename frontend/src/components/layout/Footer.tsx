@@ -91,7 +91,7 @@ const Footer: React.FC = () => {
         <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-600 dark:text-gray-400 text-sm">
-              © 2024 Predusk. All rights reserved.
+              © 2025 Predusk. All rights reserved.
             </p>
             <p className="text-gray-600 dark:text-gray-400 text-sm mt-2 md:mt-0">
               Built with ❤️ for the developer community
