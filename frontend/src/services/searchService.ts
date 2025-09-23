@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from './api';
 import { SearchResult } from '../types';
 
 export interface SearchFilters {
@@ -27,11 +27,7 @@ export interface SearchParams {
 }
 
 class SearchService {
-  private baseURL: string;
-
-  constructor() {
-    this.baseURL = '/api/search';
-  }
+  private readonly basePath: string = '/api/search';
 
   /**
    * Perform a search across profiles, projects, and skills
@@ -58,7 +54,7 @@ class SearchService {
         params.projectTech = filters.projectTech.join(',');
       }
 
-      const response = await axios.get(this.baseURL, { params });
+      const response = await api.get(this.basePath, { params });
       return response.data.data;
     } catch (error) {
       console.error('Search failed:', error);
@@ -71,7 +67,7 @@ class SearchService {
    */
   async getSuggestions(query: string, limit: number = 8): Promise<SearchSuggestion[]> {
     try {
-      const response = await axios.get(`${this.baseURL}/suggestions`, {
+      const response = await api.get(`${this.basePath}/suggestions`, {
         params: { q: query, limit }
       });
       return response.data.data.suggestions;
@@ -105,7 +101,7 @@ class SearchService {
       if (filters.education) params.education = filters.education;
       if (filters.projectTech && filters.projectTech.length > 0) params.projectTech = filters.projectTech.join(',');
 
-      const response = await axios.get(`${this.baseURL}/advanced`, { params });
+      const response = await api.get(`${this.basePath}/advanced`, { params });
       return response.data.data;
     } catch (error) {
       console.error('Advanced search failed:', error);

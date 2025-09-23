@@ -51,12 +51,9 @@ const ProjectsPage: React.FC = () => {
         setIsLoading(true);
         setError(null);
         
-        // Use environment-aware API URL
-        const apiUrl = import.meta.env.DEV 
-          ? '/api/projects' 
-          : 'https://predusk-backend1.vercel.app/api/projects';
-        
-        const response = await fetch(apiUrl);
+        // Use environment-aware API URL (shared config)
+        const base = API_CONFIG.BASE_URL || '';
+        const response = await fetch(`${base}/api/projects`);
         const result = await response.json();
         
         if (result.success) {
