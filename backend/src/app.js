@@ -128,10 +128,9 @@ app.options('*', cors(corsOptions));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Serve uploaded files (only in development)
-if (process.env.NODE_ENV === 'development') {
-  app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
-}
+// Serve uploaded files (development and production)
+// Note: On serverless providers, ensure persistent storage or use object storage.
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // Compression middleware
 app.use(compression());

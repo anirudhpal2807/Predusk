@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Code, ExternalLink, Github, Calendar, User } from 'lucide-react';
-import api from '../services/api';
+// import api from '../services/api';
 import { API_CONFIG } from '../config/api';
 
 interface Project {
@@ -36,13 +36,14 @@ const ProjectsPage: React.FC = () => {
       return imageUrl;
     }
     
-    // If it's a relative path, construct full URL
+    // If it's a relative path, construct full URL using API base (backend)
+    const base = API_CONFIG.BASE_URL || '';
     if (imageUrl.startsWith('/')) {
-      return `${window.location.origin}${imageUrl}`;
+      return `${base}${imageUrl}`;
     }
     
-    // If it's just a filename, construct full URL
-    return `${window.location.origin}/uploads/projects/${imageUrl}`;
+    // If it's just a filename, construct full URL on backend
+    return `${base}/uploads/projects/${imageUrl}`;
   };
 
   useEffect(() => {

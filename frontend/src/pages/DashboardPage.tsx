@@ -9,8 +9,8 @@ import {
   Plus, 
   Edit, 
   Eye,
-  Calendar,
-  MapPin,
+  // Calendar,
+  // MapPin,
   ExternalLink,
   X,
   Save,
@@ -403,6 +403,8 @@ const DashboardPage: React.FC = () => {
           headers: {
             'Content-Type': 'multipart/form-data',
           },
+          // Longer timeout for image upload over cold-started backends
+          timeout: 30000,
         });
       } else {
         // No image file, use the regular endpoint
